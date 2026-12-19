@@ -59,7 +59,8 @@ Reviews use model `opus` at effort `high`. Override them per run, for example wi
 Clone this repository, then install the plugin folder by its absolute path:
 
 ```bash
-agy plugin install /absolute/path/to/claude-plugin-agy/plugins/claude
+git clone https://github.com/goodbad-web/claude-plugin-agy.git
+agy plugin install "$PWD/claude-plugin-agy/plugins/claude"
 ```
 
 In agy, run `/claude-setup` to check that Claude Code is ready.

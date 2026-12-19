@@ -1,0 +1,35 @@
+claude-plugin-agy: Claude Code reviews for Antigravity CLI
+Copyright 2026 goodbad-web
+
+This product is a modified version of the Gemini plugin for Claude Code
+(gemini-plugin-cc, v1.4.1), Copyright 2026 azixxxxx, itself a modified version
+of the Codex plugin for Claude Code (https://github.com/openai/codex-plugin-cc,
+v1.0.6), Copyright 2026 OpenAI. Both are licensed under the Apache License,
+Version 2.0.
+
+Modifications by goodbad-web, 2026:
+- Reversed the direction: the plugin is an Antigravity CLI (agy) plugin whose
+  skills run Claude Code (`claude -p`) for reviews, instead of a Claude Code
+  plugin that runs agy.
+- Replaced the agy adapter, tool guard, and runner with a `claude -p` adapter
+  that runs with `--safe-mode`, `--restricted`, and only the Read, Grep, and
+  Glob tools, strips API keys so the Claude subscription is used, and reads
+  stream-json output.
+- Kept the review and adversarial review commands, the detached job model,
+  and status, result, and cancel; removed tasks (rescue), the stop-time review
+  gate, saved model settings, and session hooks.
+- Rewrote the review prompts for Claude, and moved job state to a private
+  folder under the XDG state home.
+- Rewrote the tests for the claude runtime.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.

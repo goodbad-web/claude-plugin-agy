@@ -33,7 +33,7 @@ It is the reverse of [gemini-plugin-cc](https://github.com/goodbad-web/gemini-pl
 | --- | --- |
 | `--base <ref>` | Review the branch diff against `<ref>`. |
 | `--scope <auto\|working-tree\|branch>` | What to review. `auto` (the default) picks the working tree when it has changes, else the branch. |
-| `--model <opus\|sonnet\|model-id>` | Claude model: an alias or a full name such as `claude-opus-5-5`. |
+| `--model <opus\|sonnet\|model-id>` | Claude model: an alias or a full name such as `claude-opus-5-6`. |
 | `--effort <low\|medium\|high\|xhigh\|max>` | Reasoning effort. |
 | `--background` | Start the review and return the job id at once, without following it. |
 
@@ -48,10 +48,12 @@ Example:
 
 Reviews use model `opus` at effort `high`. Override them per run, for example with `--model sonnet` or `--effort medium`. Nothing is saved between runs.
 
+`opus` and `sonnet` are Claude Code aliases for the latest models. With Claude Code 2.1.354 or later they are normally Claude Opus 5.6 and Claude Sonnet 5.6; on an Enterprise plan, an admin must allow the 5.6 models first. To pin a version, pass a full name such as `--model claude-opus-5-6` or `--model claude-sonnet-5-6`. The `Run:` line of each review shows the model the run started with.
+
 ## Requirements
 
 - Node.js 18.18 or later.
-- Claude Code, installed and signed in with a Claude subscription. Run `claude` in a terminal and sign in with `/login`.
+- Claude Code, installed and signed in with a Claude subscription. Run `claude` in a terminal and sign in with `/login`. Claude Opus 5.6 and Claude Sonnet 5.6 need version 2.1.354 or later; run `claude update` to upgrade.
 - Antigravity CLI (`agy`) with plugin support.
 
 ## Install

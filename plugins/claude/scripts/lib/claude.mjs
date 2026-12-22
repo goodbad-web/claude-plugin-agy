@@ -55,7 +55,7 @@ export function normalizeModel(model) {
     return null;
   }
   if (!/^[A-Za-z0-9][A-Za-z0-9._\-[\]]*$/.test(value)) {
-    throw new Error(`"${value}" is not a Claude model name. Use an alias such as opus or sonnet, or a full name such as claude-opus-5-5.`);
+    throw new Error(`"${value}" is not a Claude model name. Use an alias such as opus or sonnet, or a full name such as claude-opus-5-6.`);
   }
   return value;
 }

@@ -60,7 +60,8 @@ test("buildChildEnv removes API keys and Claude Code session markers but keeps t
 
 test("normalizeModel accepts aliases and full names and rejects anything else", () => {
   assert.equal(normalizeModel(" sonnet "), "sonnet");
-  assert.equal(normalizeModel("claude-opus-5-5"), "claude-opus-5-5");
+  assert.equal(normalizeModel("claude-opus-5-6"), "claude-opus-5-6");
+  assert.equal(normalizeModel("claude-sonnet-5-6"), "claude-sonnet-5-6");
   assert.equal(normalizeModel("opus[1m]"), "opus[1m]");
   assert.equal(normalizeModel(""), null);
   assert.equal(normalizeModel(undefined), null);
@@ -93,7 +94,7 @@ test("readJsonSchemaForClaude drops the $schema key claude cannot resolve", () =
 
 test("applyStreamEvent reports tool use and keeps the result", () => {
   const state = createStreamState();
-  assert.match(applyStreamEvent(state, { type: "system", subtype: "init", model: "claude-opus-5-5" }), /claude-opus-5-5/);
+  assert.match(applyStreamEvent(state, { type: "system", subtype: "init", model: "claude-opus-5-6" }), /claude-opus-5-6/);
   assert.equal(
     applyStreamEvent(state, { type: "assistant", message: { content: [{ type: "tool_use", name: "Grep", input: { pattern: "TODO", path: "src" } }] } }),
     "Searching: TODO in src"

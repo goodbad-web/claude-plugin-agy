@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
 - Support Claude Opus 5.6 and Claude Sonnet 5.6. The `opus` (default) and `sonnet` aliases use them with Claude Code 2.1.354 or later, and `claude-opus-5-6` and `claude-sonnet-5-6` work as full names. The default effort stays high.
 

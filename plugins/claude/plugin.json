@@ -1,6 +1,6 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "claude-review",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run Claude Code reviews from Antigravity CLI on your Claude subscription. Defaults to Opus at effort high. Does not use or change agy's own models."
 }

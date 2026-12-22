@@ -1,6 +1,6 @@
 {
   "name": "claude-plugin-agy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Run Claude Code reviews from Google's Antigravity CLI (agy) on your Claude subscription.",
